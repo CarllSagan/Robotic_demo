@@ -1,0 +1,44 @@
+<mujoco model="3D CartPole">
+  <compiler angle="radian" coordinate="local"/>
+  <option timestep="0.001" gravity="0 0 -9.81"/>
+
+  <!-- 视觉渲染配置（适配MuJoCo 2.1.0，移除perspective属性） -->
+  <visual>
+    <global azimuth="45" elevation="-30"/>
+  </visual>
+
+  <!-- 资产定义（颜色、材质） -->
+  <asset>
+    <material name="red" rgba="0.8 0.1 0.1 1"/>
+    <material name="blue" rgba="0.1 0.1 0.8 1"/>
+    <material name="green" rgba="0.1 0.8 0.1 1"/>
+    <material name="gray" rgba="0.5 0.5 0.5 1"/>
+  </asset>
+
+  <!-- 世界体（根节点） -->
+  <worldbody>
+    <!-- 地面 -->
+    <geom name="floor" type="plane" size="5 5 0.1" pos="0 0 0" material="gray"/>
+    
+    <!-- 小车（Cart）：在XY平面移动 -->
+    <body name="cart" pos="0 0 0.1">
+      <joint name="cart_x" type="slide" axis="1 0 0" damping="0.1"/>
+      <joint name="cart_y" type="slide" axis="0 1 0" damping="0.1"/>
+      <geom name="cart_geom" type="box" size="0.2 0.2 0.1" material="blue"/>
+      
+      <!-- 摆杆（Pole）：绕XY轴旋转（3D摆动） -->
+      <body name="pole" pos="0 0 0.1">
+        <joint name="pole_x" type="hinge" axis="1 0 0" damping="0.1"/>
+        <joint name="pole_y" type="hinge" axis="0 1 0" damping="0.1"/>
+        <geom name="pole_geom" type="cylinder" size="0.05 0.5" pos="0 0 0.5" material="red"/>
+        <geom name="pole_tip" type="sphere" size="0.08" pos="0 0 1.0" material="green"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- 执行器（控制小车的XY方向力） -->
+  <actuator>
+    <motor name="cart_x_motor" joint="cart_x" gear="10.0" ctrllimited="true" ctrlrange="-10 10"/>
+    <motor name="cart_y_motor" joint="cart_y" gear="10.0" ctrllimited="true" ctrlrange="-10 10"/>
+  </actuator>
+</mujoco>
