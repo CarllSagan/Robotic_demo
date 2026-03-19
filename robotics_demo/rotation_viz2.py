@@ -4,55 +4,6 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
 
-# def axis_to_matrix(axis, theta):
-#     """
-#     将轴角表示转换为旋转矩阵
-#     使用右手定则：大拇指指向axis方向，四指弯曲方向为旋转正方向（逆时针）
-#     """
-#     axis = np.array(axis).flatten()
-#     axis = axis / np.linalg.norm(axis)
-    
-#     # 罗德里格斯旋转公式 (Rodrigues' rotation formula)
-#     # 这是标准的右手定则旋转矩阵
-#     K = np.array([[0, -axis[2], axis[1]],
-#                   [axis[2], 0, -axis[0]],
-#                   [-axis[1], axis[0], 0]])  # 反对称矩阵 (axis的叉乘矩阵)
-    
-#     # R = I + sin(theta)*K + (1-cos(theta))*K^2
-#     R = np.eye(3) + np.sin(theta) * K + (1 - np.cos(theta)) * (K @ K)
-#     return R
-
-# def matrix_to_axis(R):
-#     """
-#     从旋转矩阵提取轴角表示
-#     返回的theta范围: [0, pi] (通常约定)
-#     """
-#     # 计算旋转角度
-#     cos_theta = (np.trace(R) - 1) / 2
-#     cos_theta = np.clip(cos_theta, -1, 1)  # 防止数值误差
-#     theta = np.arccos(cos_theta)
-    
-#     # 计算旋转轴
-#     if np.abs(theta) < 1e-6:
-#         # 无旋转或极小旋转，轴不确定，默认Z轴
-#         axis = np.array([0, 0, 1])
-#     elif np.abs(theta - np.pi) < 1e-6:
-#         # 180度旋转，需要特殊处理
-#         # R = I + 2*K^2 (当theta=pi时，sin(theta)=0)
-#         # 对角线元素: R[ii] = 1 + 2*(axis[i]^2 - 1) = 2*axis[i]^2 - 1
-#         axis = np.sqrt((np.diag(R) + 1) / 2)
-#         # 确定符号
-#         if R[0, 1] < 0: axis[0] = -axis[0]
-#         if R[0, 2] < 0: axis[2] = -axis[2]
-#         if axis[0] * axis[1] * R[0, 1] < 0: axis[1] = -axis[1]
-#     else:
-#         # 一般情况
-#         axis = np.array([R[2, 1] - R[1, 2],
-#                         R[0, 2] - R[2, 0],
-#                         R[1, 0] - R[0, 1]])
-#         axis = axis / (2 * np.sin(theta))
-    
-#     return axis, theta
 
 def axis_to_matrix(axis, theta):
     # 将坐标系z轴变换到axis上
